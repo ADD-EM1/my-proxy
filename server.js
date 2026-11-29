@@ -4,8 +4,7 @@ const app = express();
 
 app.get('/', (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.send(`
-<!DOCTYPE html>
+  res.send(`<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -23,32 +22,22 @@ app.get('/', (req, res) => {
       background-image: radial-gradient(#000000 1.4px, transparent 1.4px);
       background-size: 24px 24px;
     }
-
-    /* Bold Background Shapes Behind Frosted Glass */
-    .bg-shape {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-    }
+    .bg-shape { position: fixed; pointer-events: none; z-index: 0; }
     .s-orange-1 {
       width: 340px; height: 340px; border-radius: 50%;
-      background: #ff4d00;
-      top: 10%; right: 14%;
+      background: #ff4d00; top: 10%; right: 14%;
       animation: floatA 8s ease-in-out infinite alternate;
     }
     .s-black-1 {
       width: 280px; height: 280px; border-radius: 40px;
-      background: #000000;
-      bottom: 10%; left: 12%;
+      background: #000000; bottom: 10%; left: 12%;
       transform: rotate(15deg);
       animation: floatB 9s ease-in-out infinite alternate;
     }
     .s-orange-2 {
       width: 200px; height: 200px; border-radius: 50%;
-      background: #ff4d00;
-      bottom: 22%; right: 26%;
+      background: #ff4d00; bottom: 22%; right: 26%;
     }
-
     @keyframes floatA {
       from { transform: translate(0, 0); }
       to { transform: translate(-25px, 25px); }
@@ -57,8 +46,6 @@ app.get('/', (req, res) => {
       from { transform: rotate(15deg) translate(0, 0); }
       to { transform: rotate(25deg) translate(20px, -20px); }
     }
-
-    /* Frosted Glass Top Pill */
     nav {
       position: sticky; top: 18px; z-index: 100;
       max-width: 900px; margin: 0 auto;
@@ -84,8 +71,6 @@ app.get('/', (req, res) => {
       background: #000000; color: #ffffff;
       padding: 6px 14px; border-radius: 999px;
     }
-
-    /* Main Frosted White Glass Card */
     main {
       position: relative; z-index: 1;
       min-height: calc(100vh - 90px);
@@ -115,8 +100,6 @@ app.get('/', (req, res) => {
       color: #27272a; font-size: 15px; font-weight: 500;
       max-width: 470px; margin: 0 auto 30px;
     }
-
-    /* Search Bar */
     .search-wrap {
       width: 100%; max-width: 580px; margin: 0 auto;
       display: flex; align-items: center; gap: 8px;
@@ -142,8 +125,6 @@ app.get('/', (req, res) => {
       cursor: pointer; transition: 0.15s;
     }
     .search-btn:hover { background: #ff4d00; }
-
-    /* Quick Tabs (YouTube, Discord, TikTok, Wikipedia) */
     .tabs-row {
       display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
       margin-top: 26px;
@@ -163,8 +144,6 @@ app.get('/', (req, res) => {
       transform: translateY(-2px);
     }
     .tab-pill:hover .o-dot { background: #ffffff; }
-
-    /* Built-in Browser View */
     #browser-view {
       display: none; position: fixed; inset: 0; z-index: 999;
       background: #ffffff; flex-direction: column;
@@ -201,12 +180,10 @@ app.get('/', (req, res) => {
   </style>
 </head>
 <body>
-
   <div class="bg-shape s-orange-1"></div>
   <div class="bg-shape s-black-1"></div>
   <div class="bg-shape s-orange-2"></div>
 
-  <!-- Home View -->
   <div id="site-view">
     <nav>
       <div class="brand" onclick="location.reload()">
@@ -236,7 +213,6 @@ app.get('/', (req, res) => {
     </main>
   </div>
 
-  <!-- Browser View -->
   <div id="browser-view">
     <div id="top-bar">
       <button class="b-btn back" onclick="closeBrowser()">← ADEON</button>
@@ -267,3 +243,16 @@ app.get('/', (req, res) => {
 
     function searchFromHome() {
       const val = document.getElementById('home-q').value;
+      if (!val.trim()) return;
+      go(val);
+    }
+
+    function closeBrowser() {
+      document.getElementById('browser-view').style.display = 'none';
+      document.getElementById('site-view').style.display = 'block';
+    }
+
+    function go(preset) {
+      let raw = (preset || document.getElementById('u').value).trim();
+      if (!raw) return;
+
