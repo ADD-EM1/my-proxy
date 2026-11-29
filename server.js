@@ -9,42 +9,41 @@ const html = `<!DOCTYPE html>
 <style>
   *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:white;overflow:hidden;
-    background:radial-gradient(600px 400px at 20% 20%,#7c3aed,transparent 60%),
-    radial-gradient(600px 400px at 80% 30%,#06b6d4,transparent 60%),
-    radial-gradient(600px 500px at 50% 90%,#ec4899,transparent 60%),#0a0a12;}
-  .blob{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 8s ease-in-out infinite}
-  .b1{background:#7c3aed;top:-60px;left:-40px}
-  .b2{background:#06b6d4;bottom:-60px;right:-20px;animation-delay:-4s}
-  @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.08)}}
+    background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center/cover no-repeat;
+    transition:background-position .3s ease}
+  body::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35)}
   .card{position:relative;width:min(92vw,560px);padding:28px 22px 22px;text-align:center;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
-    backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
-    border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .6s ease}
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);
+    border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.4);
+    transition:transform .15s ease, box-shadow .3s ease;
+    transform-style:preserve-3d;will-change:transform;animation:pop .6s ease}
   @keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-  h1{margin:0 0 4px;font-size:34px;letter-spacing:-1px}
-  p{margin:0 0 18px;opacity:.75;font-size:14px}
-  .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
-  .tab{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;cursor:pointer;font-size:13px;transition:.2s}
-  .tab.active,.tab:hover{background:white;color:black;transform:translateY(-1px)}
-  form{display:flex;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px;border-radius:999px}
+  h1{margin:0 0 4px;font-size:34px;letter-spacing:-1px;font-weight:800;transform:translateZ(30px)}
+  p{margin:0 0 18px;opacity:.8;font-size:14px;transform:translateZ(20px)}
+  .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;transform:translateZ(20px)}
+  .tab{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:white;cursor:pointer;font-size:13px;transition:.2s}
+  .tab.active,.tab:hover{background:white;color:black;transform:translateY(-2px) scale(1.05)}
+  form{display:flex;gap:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);padding:6px;border-radius:999px;transition:.3s;transform:translateZ(25px)}
+  form:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.35), 0 0 30px rgba(255,255,255,.2);transform:translateZ(25px) scale(1.02)}
   input{flex:1;background:transparent;border:0;outline:0;color:white;padding:10px 14px;font-size:16px}
-  input::placeholder{color:rgba(255,255,255,.6)}
-  button{border:0;background:white;color:black;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}
-  .quick{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-  .quick a{text-decoration:none;color:white;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:9px 14px;border-radius:14px;font-size:13px;transition:.2s}
-  .quick a:hover{background:rgba(255,255,255,.25);transform:translateY(-2px)}
+  input::placeholder{color:rgba(255,255,255,.65)}
+  button{border:0;background:white;color:black;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s}
+  button:active{transform:scale(.94)}
+  .quick{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;transform:translateZ(20px)}
+  .quick a{text-decoration:none;color:white;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);padding:9px 14px;border-radius:14px;font-size:13px;transition:.2s}
+  .quick a:hover{background:rgba(255,255,255,.25);transform:translateY(-3px) scale(1.05)}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div>
-<div class="card">
+<div class="card" id="card">
   <h1>Glass</h1>
   <p>Search anything, fast.</p>
   <div class="tabs">
-    <button class="tab active" data-mode="web" onclick="setMode('web',this)">Web</button>
-    <button class="tab" data-mode="yt" onclick="setMode('yt',this)">YouTube</button>
-    <button class="tab" data-mode="tiktok" onclick="setMode('tiktok',this)">TikTok</button>
-    <button class="tab" data-mode="discord" onclick="setMode('discord',this)">Discord</button>
+    <button class="tab active" onclick="setMode('web',this)">Web</button>
+    <button class="tab" onclick="setMode('yt',this)">YouTube</button>
+    <button class="tab" onclick="setMode('tiktok',this)">TikTok</button>
+    <button class="tab" onclick="setMode('discord',this)">Discord</button>
   </div>
   <form onsubmit="go(event)">
     <input id="q" placeholder="Search..." autocomplete="off" />
@@ -66,6 +65,19 @@ let url = mode==='yt' ? 'https://www.youtube.com/results?search_query='+encodeUR
 : mode==='discord' ? 'https://discord.com/app' 
 : 'https://www.google.com/search?q='+encodeURIComponent(q);
 window.open(url,'_blank');}
+// INTERACTIVE TILT + PARALLAX
+const card=document.getElementById('card');
+document.addEventListener('mousemove',e=>{
+  let x=(e.clientX/window.innerWidth-.5)*2;
+  let y=(e.clientY/window.innerHeight-.5)*2;
+  card.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)';
+  document.body.style.backgroundPosition=(50+x*3)+'% '+(50+y*3)+'%';
+});
+document.addEventListener('touchmove',e=>{
+  let t=e.touches[0];let x=(t.clientX/window.innerWidth-.5)*2;let y=(t.clientY/window.innerHeight-.5)*2;
+  card.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)';
+},{passive:true});
+document.addEventListener('mouseleave',()=>{card.style.transform='perspective(900px) rotateY(0) rotateX(0)'});
 </script>
 </body>
 </html>`;
