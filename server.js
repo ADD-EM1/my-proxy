@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+TYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -309,5 +309,4 @@
     fetchRepos();
   </script>
 </body>
-</html>
-     
+</html
