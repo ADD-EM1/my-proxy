@@ -13,46 +13,45 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #1c1008;
+      background: #1a110a;
     }
 
-    /* Vibrant Spring / Golden-Orange Sunset Scenery */
+    /* Tuscan Sunrise Scenery with Soft Blur & Parallax Room */
     .bg-scenery {
       position: fixed;
-      inset: -5%;
-      background: 
-        linear-gradient(135deg, rgba(255, 115, 29, 0.25), rgba(255, 183, 77, 0.15)),
-        url('https://unsplash.com') center/cover no-repeat;
-      filter: saturate(135%) contrast(108%);
+      inset: -6%;
+      background: url('https://istockphoto.com') center/cover no-repeat;
+      filter: blur(5px) brightness(0.95);
+      transform: scale(1.06);
       z-index: -2;
       transition: transform 0.15s ease-out;
     }
 
-    /* Warm Sunset Mouse Glow Orb */
+    /* Warm Golden-Hour Mouse Glow Orb */
     .mouse-orb {
       position: fixed;
       width: 480px;
       height: 480px;
-      background: radial-gradient(circle, rgba(255, 165, 65, 0.35) 0%, rgba(255, 95, 31, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 190, 110, 0.32) 0%, rgba(255, 140, 50, 0) 70%);
       border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: -1;
     }
 
-    /* Liquid Glass Card with Warm Rim Light */
+    /* Liquid Glass Card */
     .glass-container {
       width: 90%;
       max-width: 550px;
       padding: 48px 38px;
       border-radius: 30px;
-      background: rgba(35, 18, 8, 0.28);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 200, 140, 0.42);
+      background: rgba(25, 22, 18, 0.32);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 220, 180, 0.38);
       box-shadow: 
-        0 28px 55px rgba(0, 0, 0, 0.45), 
-        inset 0 1px 1px rgba(255, 225, 185, 0.5);
+        0 28px 55px rgba(0, 0, 0, 0.4), 
+        inset 0 1px 1px rgba(255, 240, 220, 0.45);
       text-align: center;
       color: #fffaf5;
       transition: transform 0.15s ease-out;
@@ -63,14 +62,14 @@
       font-weight: 700;
       margin-bottom: 8px;
       letter-spacing: 3px;
-      background: linear-gradient(to right, #ffffff, #ffd2a6);
+      background: linear-gradient(to right, #ffffff, #ffe0bd);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     p {
       font-size: 0.95rem;
-      color: rgba(255, 240, 225, 0.88);
+      color: rgba(255, 245, 235, 0.9);
       margin-bottom: 30px;
     }
 
@@ -80,13 +79,13 @@
       background: rgba(255, 255, 255, 0.14);
       border-radius: 50px;
       padding: 6px;
-      border: 1px solid rgba(255, 195, 130, 0.4);
+      border: 1px solid rgba(255, 220, 180, 0.35);
       transition: border-color 0.2s, background 0.2s;
     }
 
     .search-box:focus-within {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 180, 100, 0.85);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 210, 150, 0.85);
     }
 
     input {
@@ -99,11 +98,11 @@
       font-size: 1rem;
     }
 
-    input::placeholder { color: rgba(255, 235, 215, 0.75); }
+    input::placeholder { color: rgba(255, 240, 225, 0.75); }
 
     button {
-      background: linear-gradient(135deg, rgba(255, 136, 45, 0.75), rgba(255, 94, 58, 0.75));
-      border: 1px solid rgba(255, 215, 175, 0.5);
+      background: linear-gradient(135deg, rgba(255, 155, 75, 0.8), rgba(235, 110, 55, 0.8));
+      border: 1px solid rgba(255, 225, 190, 0.5);
       color: white;
       padding: 12px 26px;
       border-radius: 50px;
@@ -114,7 +113,7 @@
     }
 
     button:hover {
-      filter: brightness(1.15);
+      filter: brightness(1.12);
       transform: scale(1.03);
     }
   </style>
@@ -154,7 +153,7 @@
 
       const moveX = ((x - centerX) / centerX) * -18;
       const moveY = ((y - centerY) / centerY) * -18;
-      bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      bg.style.transform = `scale(1.06) translate(${moveX}px, ${moveY}px)`;
     });
 
     // Smart Search vs. URL Handler
