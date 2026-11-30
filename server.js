@@ -22,6 +22,4 @@ app.use('/proxy', (req, res, next) => {
   })(req, res, next);
 });
 
-app.listen(PORT, () => {
-  console.log(`Spring Liquid Glass Proxy running at http://localhost:${PORT}`);
-});
+app.li
