@@ -1,25 +1,35 @@
-const express = require('express');
-const path = require('path');
-const { createProxyMiddleware } = require('http-proxy-middleware');
+import express from "express";
+import { createServer } from "node:http";
+import { createBareServer } from "@tomphttp/bare-server-node";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PORT = 3000;
+const bare = createBareServer("/bare/");
+const server = createServer();
 
-// 1. Serve index.html and frontend files
-app.use(express.static(__dirname));
+// Serve static frontend files from the "public" folder
+app.use(express.static(path.join(__dirname, "public")));
 
-// 2. Dynamic proxy route: /proxy?target=https://example.com
-app.use('/proxy', (req, res, next) => {
-  const targetUrl = req.query.target;
-  if (!targetUrl) {
-    return res.status(400).send('Missing ?target= parameter');
+// Route proxy traffic through the bare server
+server.on("request", (req, res) => {
+  if (bare.shouldRoute(req)) {
+    bare.routeRequest(req, res);
+  } else {
+    app(req, res);
   }
-
-  return createProxyMiddleware({
-    target: targetUrl,
-    changeOrigin: true,
-    pathRewrite: { '^/proxy': '' },
-  })(req, res, next);
 });
 
-app.li
+server.on("upgrade", (req, socket, head) => {
+  if (bare.shouldRoute(req)) {
+    bare.routeUpgrade(req, socket, head);
+  } else {
+    socket.end();
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
