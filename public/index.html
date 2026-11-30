@@ -18,50 +18,23 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #1a0902;
+      background-color: #1c0b04;
+      background-image: url('https://unsplash.com');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       color: #ffffff;
       position: relative;
+      transition: background-image 0.6s ease-in-out;
     }
 
-    /* Warm Orange Scenery Background */
-    .scenery {
+    /* Subtle dark vignette so white liquid-glass text stays crisp over bright photos */
+    .photo-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #ff512f 0%, #f09819 45%, #ff7e5f 75%, #2b0f05 100%);
+      background: radial-gradient(circle at center, rgba(20, 8, 2, 0.18) 0%, rgba(15, 5, 1, 0.55) 100%);
+      pointer-events: none;
       z-index: 0;
-    }
-
-    .sun {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 243, 214, 0.95) 0%, rgba(255, 175, 64, 0.6) 50%, transparent 75%);
-      top: 20%;
-      left: 50%;
-      transform: translateX(-50%);
-      filter: blur(8px);
-      animation: pulseSun 8s ease-in-out infinite alternate;
-    }
-
-    .hill {
-      position: absolute;
-      bottom: -5%;
-      width: 120%;
-      left: -10%;
-      border-radius: 50% 50% 0 0;
-    }
-
-    .hill-back {
-      height: 42vh;
-      background: linear-gradient(180deg, rgba(168, 50, 14, 0.65), rgba(74, 20, 5, 0.9));
-      transform: translateX(-4%);
-    }
-
-    .hill-front {
-      height: 28vh;
-      background: linear-gradient(180deg, rgba(92, 24, 6, 0.85), #1c0702);
-      transform: translateX(5%);
     }
 
     /* Interactive Cursor Glow */
@@ -70,7 +43,7 @@
       width: 420px;
       height: 420px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 210, 140, 0.3) 0%, rgba(255, 110, 40, 0.08) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 200, 130, 0.25) 0%, rgba(255, 110, 40, 0.06) 45%, transparent 70%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: 1;
@@ -80,17 +53,16 @@
     .browser-chrome {
       position: relative;
       z-index: 5;
-      background: rgba(30, 10, 3, 0.55);
+      background: rgba(25, 10, 4, 0.5);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
       padding: 8px 12px 6px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    /* Tab Strip */
     .tab-strip {
       display: flex;
       align-items: center;
@@ -111,9 +83,9 @@
       max-width: 200px;
       padding: 6px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.8);
       font-size: 0.82rem;
       cursor: pointer;
       user-select: none;
@@ -121,8 +93,8 @@
     }
 
     .browser-tab.active {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.5);
       color: #ffffff;
       font-weight: 500;
     }
@@ -135,7 +107,7 @@
     }
 
     .tab-close {
-      opacity: 0.65;
+      opacity: 0.7;
       font-size: 0.9rem;
       line-height: 1;
       padding: 2px 4px;
@@ -144,12 +116,12 @@
 
     .tab-close:hover {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .new-tab-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
       width: 28px;
       height: 28px;
@@ -163,10 +135,9 @@
     }
 
     .new-tab-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.28);
     }
 
-    /* Navigation Bar */
     .nav-bar {
       display: flex;
       align-items: center;
@@ -174,8 +145,8 @@
     }
 
     .nav-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       padding: 6px 10px;
       border-radius: 9px;
@@ -185,7 +156,7 @@
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .nav-url-form {
@@ -195,8 +166,8 @@
 
     .nav-url {
       width: 100%;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 6px 14px;
       color: #fff;
@@ -205,7 +176,7 @@
     }
 
     .nav-url:focus {
-      border-color: rgba(255, 255, 255, 0.6);
+      border-color: rgba(255, 255, 255, 0.65);
     }
 
     /* Main Viewport Area */
@@ -219,18 +190,18 @@
       justify-content: center;
     }
 
-    /* Liquid Glass Home Card (Shown on New Tabs) */
+    /* Liquid Glass Home Card */
     .glass-card {
       position: relative;
       width: 90%;
       max-width: 520px;
       padding: 38px 34px;
       border-radius: 28px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 24px 60px rgba(20, 5, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
       transition: transform 0.15s ease-out;
       overflow: hidden;
       text-align: center;
@@ -240,7 +211,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle 260px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.22), transparent 80%);
+      background: radial-gradient(circle 260px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.24), transparent 80%);
     }
 
     .card-inner {
@@ -252,19 +223,21 @@
       font-size: 1.75rem;
       font-weight: 600;
       margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     p.subtitle {
       font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 24px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
     }
 
     .search-box {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: 16px;
       padding: 6px 6px 6px 16px;
     }
@@ -279,11 +252,11 @@
     }
 
     .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .search-box button {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #b83b08;
       border: none;
       border-radius: 12px;
@@ -306,8 +279,8 @@
       gap: 8px;
       padding: 11px 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
       font-size: 0.88rem;
       font-weight: 500;
@@ -316,7 +289,7 @@
     }
 
     .app-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.28);
       transform: translateY(-2px);
     }
 
@@ -324,6 +297,28 @@
       width: 17px;
       height: 17px;
       fill: currentColor;
+    }
+
+    /* Bottom-right Scenery Switcher */
+    .scenery-switcher {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      z-index: 4;
+      background: rgba(25, 10, 4, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .scenery-switcher:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     /* Embedded Tab Frames */
@@ -340,23 +335,11 @@
     .tab-frame.active {
       display: block;
     }
-
-    @keyframes pulseSun {
-      0% { transform: translateX(-50%) scale(1); }
-      100% { transform: translateX(-50%) scale(1.07); }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Orange Sunset Scenery -->
-  <div class="scenery">
-    <div class="sun"></div>
-    <div class="hill hill-back"></div>
-    <div class="hill hill-front"></div>
-  </div>
-
-  <!-- Cursor Glow -->
+  <div class="photo-overlay"></div>
   <div class="cursor-orb" id="cursorOrb"></div>
 
   <!-- Built-in Multi-Tab Browser Bar -->
@@ -376,7 +359,6 @@
 
   <!-- Main Viewport -->
   <div class="viewport" id="viewport">
-    <!-- New Tab Liquid Glass Card -->
     <div class="glass-card" id="glassCard">
       <div class="glass-sheen" id="glassSheen"></div>
       <div class="card-inner">
@@ -390,3 +372,8 @@
 
         <div class="quick-apps">
           <button class="app-btn" type="button" onclick="openInActiveTab('https://youtube.com', 'YouTube')">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            YouTube
+          </button>
+
+          <button class="app-btn" type="button" onclick="openInActiveTab('https://discord.com', 'Discord')">
