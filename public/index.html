@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+    }
+
+    /* Scenic Background with subtle zoom room for parallax */
+    .bg-scenery {
+      position: fixed;
+      inset: -5%;
+      background: url('https://unsplash.com') center/cover no-repeat;
+      z-index: -2;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Dynamic Mouse Glow Orb */
+    .mouse-orb {
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+    }
+
+    /* Liquid Glass Card */
+    .glass-container {
+      width: 90%;
+      max-width: 540px;
+      padding: 45px 35px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      text-align: center;
+      color: white;
+      transition: transform 0.15s ease-out;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 28px;
+    }
+
+    /* Glass Search Input */
+    .search-box {
+      display: flex;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 12px 20px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    input::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+    button {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: rgba(255, 255, 255, 0.4); }
+  </style>
+</head>
+<body>
+
+  <div class="bg-scenery" id="bg"></div>
+  <div class="mouse-orb" id="orb"></div>
+
+  <div class="glass-container" id="card">
+    <h1>Explore Freely</h1>
+    <p>Search anything or enter a site name without typing a full URL</p>
+    <form class="search-box" id="proxyForm">
+      <input type="text" id="query" placeholder="Search DuckDuckGo or type example.com..." required />
+      <button type="submit">Go</button>
+    </form>
+  </div>
+
+  <script>
+    const orb = document.getElementById('orb');
+    const card = document.getElementById('card');
+    const bg = document.getElementById('bg');
+
+    // Interactive Mouse Follow, 3D Tilt & Parallax
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      // Move light orb to cursor
+      orb.style.left = `${x}px`;
+      orb.style.top = `${y}px`;
+
+      // Subtle 3D tilt on the glass card
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      // Opposite parallax shift on background scenery
+      const moveX = ((x - centerX) / centerX) * -15;
+      const moveY = ((y - centerY) / centerY) * -15;
+      bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+
+    // Smart Search vs. URL Handler (No full URL required)
+    document.getElementById('proxyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let input = document.getElementById('query').value.trim();
+      let targetUrl = '';
+
+      if (input.includes('.') && !input.includes(' ')) {
+        targetUrl = input.startsWith('http') ? input : 'https://' + input;
+      } else {
+        targetUrl = 'https://duckduckgo.com' + encodeURIComponent(input);
+      }
+
+      // Connect this to your proxy client encoder (e.g., Ultraviolet's __uv$config.prefix)
+      alert('Ready to route through proxy engine to: ' + targetUrl);
+    });
+  </script>
+</body>
+</html>
