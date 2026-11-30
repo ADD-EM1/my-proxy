@@ -5,182 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADEON</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
-  body { min-height: 100vh; overflow: hidden; position: relative; color: white; }
-
-  /* --- SPRING ORANGE SCENERY --- */
-  .scene {
-    position: fixed; inset: 0; z-index: -2;
-    background: linear-gradient(180deg, #fff3d6 0%, #ffd9a0 22%, #ffab6a 48%, #ff7a3d 72%, #e85d2a 100%);
-  }
-  .sun {
-    position: absolute; width: 220px; height: 220px; border-radius: 50%;
-    background: radial-gradient(circle, #fff7c0 0%, #ffdf7e 40%, #ffb84d 100%);
-    top: 12%; left: 50%; transform: translateX(-50%);
-    box-shadow: 0 0 80px 40px rgba(255, 200, 80, 0.8), 0 0 200px 100px rgba(255, 150, 50, 0.4);
-    animation: sunPulse 6s ease-in-out infinite alternate;
-  }
-  @keyframes sunPulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
-  .cloud {
-    position: absolute; background: rgba(255,255,255,0.85); border-radius: 50px;
-    filter: blur(2px); opacity: 0.9; animation: drift 25s linear infinite alternate;
-  }
-  .cloud::after { content: ""; position: absolute; background: rgba(255,255,255,0.85); width: 70px; height: 40px; border-radius: 50%; top: -18px; left: 25px; }
-  .c1 { width: 140px; height: 35px; top: 18%; left: 8%; }
-  .c2 { width: 180px; height: 40px; top: 10%; right: 10%; animation-delay: -10s; }
-  @keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(40px); } }
-  .hill {
-    position: absolute; bottom: -60px; border-radius: 50% 50% 0 0;
-  }
-  .hill-back { width: 130%; height: 420px; left: -15%; background: linear-gradient(180deg, #ffb066, #ff8a3d); }
-  .hill-front { width: 130%; height: 300px; left: -15%; bottom: -100px; background: linear-gradient(180deg, #ff7e2e, #d94f1e); }
-  .tree { position: absolute; bottom: 180px; font-size: 52px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15)); }
-
-  /* Falling petals */
-  .petal { position: absolute; top: -20px; font-size: 18px; opacity: 0.9; pointer-events: none; animation: fall linear infinite; }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg) translateX(60px); }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  body {
+    min-height: 100vh;
+    background: #0a0a0b;
+    color: #f4f4f5;
+    overflow: hidden;
+    position: relative;
   }
 
-  /* --- TOP TITLE --- */
-  .top-bar {
-    text-align: center; padding: 28px 20px 10px;
-  }
-  .title {
-    font-size: 64px; font-weight: 900; letter-spacing: 12px;
-    background: rgba(255,255,255,0.12);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 28px; padding: 10px 40px; display: inline-block;
-    text-shadow: 0 4px 30px rgba(255,120,20,0.6), 0 2px 0 rgba(255,255,255,0.4);
-    box-shadow: 0 20px 50px rgba(255,100,0,0.25), inset 0 1px 0 rgba(255,255,255,0.5);
-  }
-  .subtitle { margin-top: 10px; font-size: 15px; opacity: 0.95; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  /* Subtle background - just two faint glows, nothing loud */
+  .bg-glow { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.28; pointer-events: none; z-index: 0; }
+  .g1 { width: 420px; height: 420px; background: #3b82f6; top: -100px; left: -80px; }
+  .g2 { width: 380px; height: 380px; background: #18181b; bottom: -120px; right: -80px; opacity: 0.6; }
 
-  /* --- LIQUID GLASS --- */
-  .container { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding: 30px 20px; perspective: 1000px; }
-  .glass {
-    width: 290px; min-height: 190px; padding: 24px; border-radius: 28px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.18));
-    backdrop-filter: blur(22px) saturate(170%);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid rgba(255,255,255,0.45);
-    box-shadow: 0 20px 40px rgba(255,90,0,0.2), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.2);
-    position: relative; overflow: hidden; cursor: pointer;
-    transition: transform 0.15s ease-out;
-    will-change: transform;
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 36px 20px; }
+
+  /* Top bar */
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 52px; }
+  .logo {
+    font-size: 28px; font-weight: 800; letter-spacing: 10px;
+    padding: 12px 20px 12px 30px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
   }
-  .glass::before {
+  .nav-link { font-size: 13px; color: #a1a1aa; }
+
+  .hero { margin-bottom: 36px; }
+  .hero h1 { font-size: 48px; font-weight: 700; letter-spacing: -1px; line-height: 1.1; }
+  .hero p { color: #a1a1aa; font-size: 15px; margin-top: 10px; max-width: 520px; line-height: 1.6; }
+
+  /* Minimal glass cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 22px;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .card::before {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.45), transparent 45%);
-    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.09), transparent 45%);
+    opacity: 0; transition: opacity 0.25s;
   }
-  .glass:hover::before { opacity: 1; }
-  .glass h2 { font-size: 22px; margin-bottom: 8px; }
-  .glass p { font-size: 14px; line-height: 1.5; opacity: 0.95; }
-  .pill { display: inline-block; margin-top: 14px; background: rgba(255,255,255,0.9); color: #e85d2a; padding: 7px 14px; border-radius: 100px; font-size: 13px; font-weight: 700; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); }
+  .card:hover::before { opacity: 1; }
+  .card h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: #a1a1aa; line-height: 1.5; }
+  .tag { display: inline-block; margin-top: 16px; font-size: 12px; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.12); padding: 5px 10px; border-radius: 100px; }
 
-  /* Liquid blobs that follow mouse */
-  .blob { position: fixed; border-radius: 50%; filter: blur(45px); opacity: 0.65; pointer-events: none; z-index: -1; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .b1 { width: 280px; height: 280px; background: #ffdf8e; top: 20%; left: 10%; }
-  .b2 { width: 320px; height: 320px; background: #ff8a5c; bottom: 10%; right: 8%; }
-
-  .hint { text-align: center; font-size: 13px; opacity: 0.9; margin-top: 6px; text-shadow: 0 1px 8px rgba(0,0,0,0.3); }
+  .footer { margin-top: 28px; text-align: center; color: #52525b; font-size: 12px; }
 </style>
 </head>
 <body>
 
-<div class="scene">
-  <div class="sun"></div>
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
-  <div class="hill hill-back"></div>
-  <div class="hill hill-front"></div>
-  <div class="tree" style="left:8%;">🌸</div>
-  <div class="tree" style="right:10%; bottom:210px;">🌸</div>
-  <div class="tree" style="left:18%; bottom:230px; font-size:38px;">🌷</div>
-</div>
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
 
-<div class="blob b1" id="blob1"></div>
-<div class="blob b2" id="blob2"></div>
-
-<div class="top-bar">
-  <div class="title">ADEON</div>
-  <div class="subtitle">Spring • Liquid Glass • Interactive</div>
-</div>
-
-<div class="container">
-  <div class="glass">
-    <h2>🍊 Spring Vibes</h2>
-    <p>Warm orange sunset, soft hills and floating blossom petals. Move your mouse to make the glass wobble.</p>
-    <span class="pill">Hover Me</span>
+<div class="wrap">
+  <div class="nav">
+    <div class="logo">ADEON</div>
+    <div class="nav-link">v1.0 — Minimal</div>
   </div>
-  <div class="glass">
-    <h2>💧 Liquid Glass</h2>
-    <p>Real blur, shine and light that follows your cursor. This is the iOS-style liquid glass effect.</p>
-    <span class="pill">Try Tilting</span>
-  </div>
-  <div class="glass">
-    <h2>⚡ Physics</h2>
-    <p>Cards tilt in 3D, blobs chase your mouse with spring physics. Click a card to make it bounce.</p>
-    <span class="pill">Click Me</span>
-  </div>
-</div>
 
-<p class="hint">Move your mouse around • Click a card to bounce it</p>
+  <div class="hero">
+    <h1>Clean. Fast.<br>Nothing extra.</h1>
+    <p>Minimal glass UI. Subtle blur, soft hover light, and smooth tilt. No clutter.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Dashboard</h2>
+      <p>Simple overview. Everything you need, nothing you don't.</p>
+      <span class="tag">Open</span>
+    </div>
+    <div class="card">
+      <h2>Projects</h2>
+      <p>Your work in one place. Clean cards, quick access.</p>
+      <span class="tag">View</span>
+    </div>
+    <div class="card">
+      <h2>Settings</h2>
+      <p>Adjust blur, theme and layout. Keeps it minimal.</p>
+      <span class="tag">Edit</span>
+    </div>
+  </div>
+
+  <div class="footer">ADEON — Built minimal</div>
+</div>
 
 <script>
-  // Petals
-  const emojis = ['🌸','🌺','🌷','🍃','🌼'];
-  for(let i=0;i<18;i++){
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-    p.style.left = Math.random()*100 + 'vw';
-    p.style.animationDuration = (6 + Math.random()*7) + 's';
-    p.style.animationDelay = (-Math.random()*10) + 's';
-    p.style.fontSize = (14 + Math.random()*14) + 'px';
-    document.body.appendChild(p);
-  }
-
-  // Liquid blobs follow mouse with lag (physics feel)
-  let mx = window.innerWidth/2, my = window.innerHeight/2;
-  let bx1 = 0, by1 = 0, bx2 = 0, by2 = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animate(){
-    bx1 += (mx - bx1) * 0.04;
-    by1 += (my - by1) * 0.04;
-    bx2 += (mx - bx2) * 0.02;
-    by2 += (my - by2) * 0.02;
-    document.getElementById('blob1').style.transform = `translate(${bx1 - 140}px, ${by1 - 140}px) scale(${1 + Math.sin(Date.now()/500)*0.05})`;
-    document.getElementById('blob2').style.transform = `translate(${bx2 - 160}px, ${by2 - 160}px) scale(${1 + Math.cos(Date.now()/600)*0.06})`;
-    requestAnimationFrame(animate);
-  }
-  animate();
-
-  // Tilt + shine + bounce physics for cards
-  document.querySelectorAll('.glass').forEach(card => {
+  // Subtle tilt + cursor light, no bounce, no wobble
+  document.querySelectorAll('.card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
-      const rx = ((y / r.height) - 0.5) * -14;
-      const ry = ((x / r.width) - 0.5) * 14;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px) scale(1.02)`;
       card.style.setProperty('--mx', x + 'px');
       card.style.setProperty('--my', y + 'px');
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-    });
-    card.addEventListener('click', () => {
-      card.animate([
-        { transform: 'scale(1.02) translateY(-6px)' },
-        { transform: 'scale(0.94) translateY(4px)' },
-        { transform: 'scale(1.06) translateY(-10px)' },
-        { transform: 'scale(1) translateY(0px)' }
-      ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     });
   });
 </script>
