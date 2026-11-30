@@ -1,17 +1,18 @@
-<!DOCTYPE html>
+TYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spring Liquid Glass Proxy</title>
+  <title>GitHub Repositories - Glassmorphism</title>
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.22);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shadow: 0 20px 50px rgba(16, 42, 28, 0.18);
-      --text-main: #0f291e;
-      --text-muted: #2d4f3e;
-      --accent: #10b981;
+      --bg-color: #09090b;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-hover: rgba(255, 255, 255, 0.07);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #38bdf8;
     }
 
     * {
@@ -22,6 +23,8 @@
     }
 
     body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -29,132 +32,61 @@
       justify-content: center;
       padding: 40px 20px;
       overflow-x: hidden;
-      color: var(--text-main);
-      /* Spring Scenery Background: Sky, Sunlit Hills & Cherry Blossom Glow */
-      background:
-        radial-gradient(circle at 80% 18%, rgba(255, 251, 214, 0.95) 0%, rgba(255, 243, 176, 0.3) 22%, transparent 50%),
-        linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #fde68a 65%, #86efac 78%, #22c55e 100%);
       position: relative;
     }
 
-    /* Rolling Spring Meadow Hills */
-    .hill {
+    /* Ambient Glowing Orbs behind the glass */
+    .ambient-orb {
       position: fixed;
-      bottom: -10%;
       border-radius: 50%;
-      z-index: -2;
-      filter: blur(2px);
-    }
-
-    .hill-1 {
-      width: 130vw;
-      height: 48vh;
-      left: -25vw;
-      background: linear-gradient(180deg, #4ade80, #16a34a);
-    }
-
-    .hill-2 {
-      width: 120vw;
-      height: 42vh;
-      right: -20vw;
-      background: linear-gradient(180deg, #86efac, #15803d);
-    }
-
-    /* Floating Cherry Blossom Petals */
-    .petal {
-      position: fixed;
-      top: -20px;
-      width: 12px;
-      height: 16px;
-      background: linear-gradient(135deg, #fbcfe8, #f472b6);
-      border-radius: 150% 0 150% 0;
-      opacity: 0.75;
+      filter: blur(110px);
       z-index: -1;
-      pointer-events: none;
-      animation: fall linear infinite;
+      opacity: 0.45;
+      animation: float 12s infinite alternate ease-in-out;
     }
 
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
-      100% { transform: translateY(110vh) rotate(360deg) translateX(60px); }
+    .orb-1 {
+      width: 350px;
+      height: 350px;
+      background: #0284c7;
+      top: 10%;
+      left: 15%;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #4f46e5;
+      bottom: 10%;
+      right: 15%;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.1); }
     }
 
     .container {
       width: 100%;
       max-width: 1000px;
-      z-index: 1;
     }
 
-    /* Liquid Glass Header & Proxy Launcher */
-    .liquid-panel {
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1.5px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-      border-radius: 28px;
-      padding: 28px;
-      margin-bottom: 28px;
+    .header {
+      margin-bottom: 32px;
       text-align: center;
-      transition: transform 0.15s ease-out;
-      will-change: transform;
     }
 
-    .liquid-panel h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
 
-    .liquid-panel p {
+    .header p {
       color: var(--text-muted);
       font-size: 0.95rem;
       margin-top: 6px;
-    }
-
-    /* Proxy URL Input Form */
-    .proxy-form {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-      max-width: 640px;
-      margin-inline: auto;
-    }
-
-    .proxy-input {
-      flex: 1;
-      padding: 14px 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.45);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      outline: none;
-      backdrop-filter: blur(10px);
-    }
-
-    .proxy-input::placeholder {
-      color: #4b6b5b;
-    }
-
-    .proxy-btn {
-      padding: 14px 24px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.9));
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .proxy-btn:hover {
-      transform: scale(1.05);
-    }
-
-    .proxy-btn:active {
-      transform: scale(0.96);
     }
 
     /* Repository Grid */
@@ -162,41 +94,47 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 20px;
-      perspective: 1000px;
     }
 
-    /* Liquid Glass Card with Spring Physics */
+    /* Glass Card Styling */
     .repo-card {
       position: relative;
       background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1.5px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.75);
-      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
       padding: 24px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                  border-color 0.3s ease, 
+                  background 0.3s ease;
       overflow: hidden;
-      will-change: transform;
     }
 
-    /* Liquid Specular Highlight */
+    /* Interactive Cursor Glow Layer */
     .repo-card::before {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.55),
-        transparent 55%
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.08),
+        transparent 40%
       );
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.3s ease;
       pointer-events: none;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .repo-card:hover::before {
@@ -205,7 +143,7 @@
 
     .repo-title {
       font-size: 1.1rem;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -216,6 +154,12 @@
       width: 16px;
       height: 16px;
       color: var(--text-muted);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .repo-card:hover .repo-title svg {
+      transform: translate(3px, -3px);
+      color: var(--accent);
     }
 
     .repo-desc {
@@ -234,7 +178,6 @@
       align-items: center;
       gap: 16px;
       font-size: 0.8rem;
-      font-weight: 600;
       color: var(--text-muted);
     }
 
@@ -245,41 +188,31 @@
     }
 
     .lang-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
+      background-color: var(--accent);
     }
 
+    /* Loading & Error States */
     .status-msg {
       grid-column: 1 / -1;
       text-align: center;
-      color: var(--text-main);
-      font-weight: 600;
+      color: var(--text-muted);
       padding: 40px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Spring Hills -->
-  <div class="hill hill-1"></div>
-  <div class="hill hill-2"></div>
+  <!-- Background Blur Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
   <div class="container">
-    <div class="liquid-panel" id="main-panel">
-      <h1>Spring Liquid Proxy</h1>
-      <p>Route requests through your server or browse GitHub projects</p>
-
-      <form class="proxy-form" id="proxy-form">
-        <input
-          type="url"
-          class="proxy-input"
-          id="target-url"
-          placeholder="https://example.com"
-          required
-        />
-        <button type="submit" class="proxy-btn">Launch</button>
-      </form>
+    <div class="header">
+      <h1>Open Source & Projects</h1>
+      <p>Explore the source code and proxy tools on GitHub</p>
     </div>
 
     <div class="repo-grid" id="repo-grid">
@@ -288,99 +221,92 @@
   </div>
 
   <script>
-    // 1. Generate falling cherry blossom petals
-    for (let i = 0; i < 18; i++) {
-      const petal = document.createElement('div');
-      petal.className = 'petal';
-      petal.style.left = Math.random() * 100 + 'vw';
-      petal.style.animationDuration = (6 + Math.random() * 6) + 's';
-      petal.style.animationDelay = (-Math.random() * 10) + 's';
-      document.body.appendChild(petal);
-    }
-
-    // 2. Proxy Form Handler
-    document.getElementById('proxy-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const url = document.getElementById('target-url').value.trim();
-      if (url) {
-        window.open(`/proxy?target=${encodeURIComponent(url)}`, '_blank');
-      }
-    });
-
-    // 3. Real Spring-Mass Physics Engine for Cards
-    function attachSpringPhysics(el) {
-      let targetX = 0, targetY = 0, targetScale = 1;
-      let currentX = 0, currentY = 0, currentScale = 1;
-      let velX = 0, velY = 0, velScale = 0;
-
-      const stiffness = 0.14;
-      const damping = 0.72;
-
-      function animate() {
-        velX = (velX + (targetX - currentX) * stiffness) * damping;
-        velY = (velY + (targetY - currentY) * stiffness) * damping;
-        velScale = (velScale + (targetScale - currentScale) * stiffness) * damping;
-
-        currentX += velX;
-        currentY += velY;
-        currentScale += velScale;
-
-        el.style.transform = `perspective(900px) rotateX(${currentX}deg) rotateY(${currentY}deg) scale(${currentScale})`;
-        requestAnimationFrame(animate);
-      }
-      animate();
-
-      el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        el.style.setProperty('--mouse-x', `${x}px`);
-        el.style.setProperty('--mouse-y', `${y}px`);
-
-        const normX = (x / rect.width) - 0.5;
-        const normY = (y / rect.height) - 0.5;
-
-        targetY = normX * 16;
-        targetX = -normY * 16;
-        targetScale = 1.03;
-      });
-
-      el.addEventListener('mouseleave', () => {
-        targetX = 0;
-        targetY = 0;
-        targetScale = 1;
-      });
-
-      el.addEventListener('mousedown', () => {
-        targetScale = 0.96;
-      });
-
-      el.addEventListener('mouseup', () => {
-        targetScale = 1.03;
-      });
-    }
-
-    attachSpringPhysics(document.getElementById('main-panel'));
-
-    // 4. Fetch GitHub Repositories (Fixed API URL)
-    const GITHUB_USERNAME = 'torvalds';
+    // REPLACE THIS WITH YOUR GITHUB USERNAME
+    const GITHUB_USERNAME = 'torvalds'; 
     const MAX_REPOS = 6;
+
     const grid = document.getElementById('repo-grid');
 
+    // Language badge colors
     const langColors = {
-      JavaScript: '#eab308',
-      TypeScript: '#2563eb',
-      HTML: '#ea580c',
-      CSS: '#7c3aed',
-      Python: '#16a34a',
-      Go: '#0284c7',
-      Rust: '#d97706',
-      Shell: '#65a30d',
-      C: '#475569'
+      JavaScript: '#f1e05a',
+      TypeScript: '#3178c6',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      Python: '#3572A5',
+      Go: '#00ADD8',
+      Rust: '#dea584',
+      Shell: '#89e051'
     };
 
     async function fetchRepos() {
       try {
         const response = await fetch(
-    
+          `https://github.com{GITHUB_USERNAME}/repos?sort=updated&per_page=${MAX_REPOS}`
+        );
+        
+        if (!response.ok) throw new Error('User not found or API limit reached.');
+        
+        const repos = await response.json();
+        grid.innerHTML = '';
+
+        if (repos.length === 0) {
+          grid.innerHTML = '<div class="status-msg">No public repositories found.</div>';
+          return;
+        }
+
+        repos.forEach(repo => {
+          const card = document.createElement('a');
+          card.href = repo.html_url;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+          card.className = 'repo-card';
+
+          const dotColor = langColors[repo.language] || '#38bdf8';
+
+          card.innerHTML = `
+            <div>
+              <div class="repo-title">
+                <span>${repo.name}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                </svg>
+              </div>
+              <p class="repo-desc">${repo.description || 'No description provided for this repository.'}</p>
+            </div>
+            <div class="repo-meta">
+              ${repo.language ? `
+                <div class="meta-item">
+                  <span class="lang-dot" style="background-color: ${dotColor}"></span>
+                  <span>${repo.language}</span>
+                </div>
+              ` : ''}
+              <div class="meta-item">
+                <span>★ ${repo.stargazers_count}</span>
+              </div>
+              <div class="meta-item">
+                <span>⑂ ${repo.forks_count}</span>
+              </div>
+            </div>
+          `;
+
+          // Interactive cursor spotlight effect
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+          });
+
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        grid.innerHTML = `<div class="status-msg">${err.message}</div>`;
+      }
+    }
+
+    fetchRepos();
+  </script>
+</body>
+</html
