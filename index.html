@@ -1,312 +1,188 @@
-TYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Repositories - Glassmorphism</title>
-  <style>
-    :root {
-      --bg-color: #09090b;
-      --glass-bg: rgba(255, 255, 255, 0.03);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --glass-hover: rgba(255, 255, 255, 0.07);
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --accent: #38bdf8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADEON</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+  body { min-height: 100vh; overflow: hidden; position: relative; color: white; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+  /* --- SPRING ORANGE SCENERY --- */
+  .scene {
+    position: fixed; inset: 0; z-index: -2;
+    background: linear-gradient(180deg, #fff3d6 0%, #ffd9a0 22%, #ffab6a 48%, #ff7a3d 72%, #e85d2a 100%);
+  }
+  .sun {
+    position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, #fff7c0 0%, #ffdf7e 40%, #ffb84d 100%);
+    top: 12%; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 80px 40px rgba(255, 200, 80, 0.8), 0 0 200px 100px rgba(255, 150, 50, 0.4);
+    animation: sunPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes sunPulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
+  .cloud {
+    position: absolute; background: rgba(255,255,255,0.85); border-radius: 50px;
+    filter: blur(2px); opacity: 0.9; animation: drift 25s linear infinite alternate;
+  }
+  .cloud::after { content: ""; position: absolute; background: rgba(255,255,255,0.85); width: 70px; height: 40px; border-radius: 50%; top: -18px; left: 25px; }
+  .c1 { width: 140px; height: 35px; top: 18%; left: 8%; }
+  .c2 { width: 180px; height: 40px; top: 10%; right: 10%; animation-delay: -10s; }
+  @keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(40px); } }
+  .hill {
+    position: absolute; bottom: -60px; border-radius: 50% 50% 0 0;
+  }
+  .hill-back { width: 130%; height: 420px; left: -15%; background: linear-gradient(180deg, #ffb066, #ff8a3d); }
+  .hill-front { width: 130%; height: 300px; left: -15%; bottom: -100px; background: linear-gradient(180deg, #ff7e2e, #d94f1e); }
+  .tree { position: absolute; bottom: 180px; font-size: 52px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15)); }
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-      overflow-x: hidden;
-      position: relative;
-    }
+  /* Falling petals */
+  .petal { position: absolute; top: -20px; font-size: 18px; opacity: 0.9; pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg) translateX(60px); }
+  }
 
-    /* Ambient Glowing Orbs behind the glass */
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: -1;
-      opacity: 0.45;
-      animation: float 12s infinite alternate ease-in-out;
-    }
+  /* --- TOP TITLE --- */
+  .top-bar {
+    text-align: center; padding: 28px 20px 10px;
+  }
+  .title {
+    font-size: 64px; font-weight: 900; letter-spacing: 12px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 28px; padding: 10px 40px; display: inline-block;
+    text-shadow: 0 4px 30px rgba(255,120,20,0.6), 0 2px 0 rgba(255,255,255,0.4);
+    box-shadow: 0 20px 50px rgba(255,100,0,0.25), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .subtitle { margin-top: 10px; font-size: 15px; opacity: 0.95; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 
-    .orb-1 {
-      width: 350px;
-      height: 350px;
-      background: #0284c7;
-      top: 10%;
-      left: 15%;
-    }
+  /* --- LIQUID GLASS --- */
+  .container { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding: 30px 20px; perspective: 1000px; }
+  .glass {
+    width: 290px; min-height: 190px; padding: 24px; border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.18));
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 20px 40px rgba(255,90,0,0.2), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.2);
+    position: relative; overflow: hidden; cursor: pointer;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.45), transparent 45%);
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  }
+  .glass:hover::before { opacity: 1; }
+  .glass h2 { font-size: 22px; margin-bottom: 8px; }
+  .glass p { font-size: 14px; line-height: 1.5; opacity: 0.95; }
+  .pill { display: inline-block; margin-top: 14px; background: rgba(255,255,255,0.9); color: #e85d2a; padding: 7px 14px; border-radius: 100px; font-size: 13px; font-weight: 700; }
 
-    .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: #4f46e5;
-      bottom: 10%;
-      right: 15%;
-      animation-delay: -6s;
-    }
+  /* Liquid blobs that follow mouse */
+  .blob { position: fixed; border-radius: 50%; filter: blur(45px); opacity: 0.65; pointer-events: none; z-index: -1; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .b1 { width: 280px; height: 280px; background: #ffdf8e; top: 20%; left: 10%; }
+  .b2 { width: 320px; height: 320px; background: #ff8a5c; bottom: 10%; right: 8%; }
 
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, -40px) scale(1.1); }
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1000px;
-    }
-
-    .header {
-      margin-bottom: 32px;
-      text-align: center;
-    }
-
-    .header h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
-
-    /* Repository Grid */
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    /* Glass Card Styling */
-    .repo-card {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 24px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
-                  border-color 0.3s ease, 
-                  background 0.3s ease;
-      overflow: hidden;
-    }
-
-    /* Interactive Cursor Glow Layer */
-    .repo-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.08),
-        transparent 40%
-      );
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-
-    .repo-card:hover {
-      transform: translateY(-4px);
-      background: var(--glass-hover);
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .repo-card:hover::before {
-      opacity: 1;
-    }
-
-    .repo-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .repo-title svg {
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    .repo-card:hover .repo-title svg {
-      transform: translate(3px, -3px);
-      color: var(--accent);
-    }
-
-    .repo-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .repo-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .lang-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    /* Loading & Error States */
-    .status-msg {
-      grid-column: 1 / -1;
-      text-align: center;
-      color: var(--text-muted);
-      padding: 40px;
-    }
-  </style>
+  .hint { text-align: center; font-size: 13px; opacity: 0.9; margin-top: 6px; text-shadow: 0 1px 8px rgba(0,0,0,0.3); }
+</style>
 </head>
 <body>
 
-  <!-- Background Blur Orbs -->
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
+<div class="scene">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="hill hill-back"></div>
+  <div class="hill hill-front"></div>
+  <div class="tree" style="left:8%;">🌸</div>
+  <div class="tree" style="right:10%; bottom:210px;">🌸</div>
+  <div class="tree" style="left:18%; bottom:230px; font-size:38px;">🌷</div>
+</div>
 
-  <div class="container">
-    <div class="header">
-      <h1>Open Source & Projects</h1>
-      <p>Explore the source code and proxy tools on GitHub</p>
-    </div>
+<div class="blob b1" id="blob1"></div>
+<div class="blob b2" id="blob2"></div>
 
-    <div class="repo-grid" id="repo-grid">
-      <div class="status-msg">Fetching repositories...</div>
-    </div>
+<div class="top-bar">
+  <div class="title">ADEON</div>
+  <div class="subtitle">Spring • Liquid Glass • Interactive</div>
+</div>
+
+<div class="container">
+  <div class="glass">
+    <h2>🍊 Spring Vibes</h2>
+    <p>Warm orange sunset, soft hills and floating blossom petals. Move your mouse to make the glass wobble.</p>
+    <span class="pill">Hover Me</span>
   </div>
+  <div class="glass">
+    <h2>💧 Liquid Glass</h2>
+    <p>Real blur, shine and light that follows your cursor. This is the iOS-style liquid glass effect.</p>
+    <span class="pill">Try Tilting</span>
+  </div>
+  <div class="glass">
+    <h2>⚡ Physics</h2>
+    <p>Cards tilt in 3D, blobs chase your mouse with spring physics. Click a card to make it bounce.</p>
+    <span class="pill">Click Me</span>
+  </div>
+</div>
 
-  <script>
-    // REPLACE THIS WITH YOUR GITHUB USERNAME
-    const GITHUB_USERNAME = 'torvalds'; 
-    const MAX_REPOS = 6;
+<p class="hint">Move your mouse around • Click a card to bounce it</p>
 
-    const grid = document.getElementById('repo-grid');
+<script>
+  // Petals
+  const emojis = ['🌸','🌺','🌷','🍃','🌼'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (6 + Math.random()*7) + 's';
+    p.style.animationDelay = (-Math.random()*10) + 's';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    document.body.appendChild(p);
+  }
 
-    // Language badge colors
-    const langColors = {
-      JavaScript: '#f1e05a',
-      TypeScript: '#3178c6',
-      HTML: '#e34c26',
-      CSS: '#563d7c',
-      Python: '#3572A5',
-      Go: '#00ADD8',
-      Rust: '#dea584',
-      Shell: '#89e051'
-    };
+  // Liquid blobs follow mouse with lag (physics feel)
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let bx1 = 0, by1 = 0, bx2 = 0, by2 = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animate(){
+    bx1 += (mx - bx1) * 0.04;
+    by1 += (my - by1) * 0.04;
+    bx2 += (mx - bx2) * 0.02;
+    by2 += (my - by2) * 0.02;
+    document.getElementById('blob1').style.transform = `translate(${bx1 - 140}px, ${by1 - 140}px) scale(${1 + Math.sin(Date.now()/500)*0.05})`;
+    document.getElementById('blob2').style.transform = `translate(${bx2 - 160}px, ${by2 - 160}px) scale(${1 + Math.cos(Date.now()/600)*0.06})`;
+    requestAnimationFrame(animate);
+  }
+  animate();
 
-    async function fetchRepos() {
-      try {
-        const response = await fetch(
-          `https://github.com{GITHUB_USERNAME}/repos?sort=updated&per_page=${MAX_REPOS}`
-        );
-        
-        if (!response.ok) throw new Error('User not found or API limit reached.');
-        
-        const repos = await response.json();
-        grid.innerHTML = '';
-
-        if (repos.length === 0) {
-          grid.innerHTML = '<div class="status-msg">No public repositories found.</div>';
-          return;
-        }
-
-        repos.forEach(repo => {
-          const card = document.createElement('a');
-          card.href = repo.html_url;
-          card.target = '_blank';
-          card.rel = 'noopener noreferrer';
-          card.className = 'repo-card';
-
-          const dotColor = langColors[repo.language] || '#38bdf8';
-
-          card.innerHTML = `
-            <div>
-              <div class="repo-title">
-                <span>${repo.name}</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                </svg>
-              </div>
-              <p class="repo-desc">${repo.description || 'No description provided for this repository.'}</p>
-            </div>
-            <div class="repo-meta">
-              ${repo.language ? `
-                <div class="meta-item">
-                  <span class="lang-dot" style="background-color: ${dotColor}"></span>
-                  <span>${repo.language}</span>
-                </div>
-              ` : ''}
-              <div class="meta-item">
-                <span>★ ${repo.stargazers_count}</span>
-              </div>
-              <div class="meta-item">
-                <span>⑂ ${repo.forks_count}</span>
-              </div>
-            </div>
-          `;
-
-          // Interactive cursor spotlight effect
-          card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-          });
-
-          grid.appendChild(card);
-        });
-      } catch (err) {
-        grid.innerHTML = `<div class="status-msg">${err.message}</div>`;
-      }
-    }
-
-    fetchRepos();
-  </script>
+  // Tilt + shine + bounce physics for cards
+  document.querySelectorAll('.glass').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -14;
+      const ry = ((x / r.width) - 0.5) * 14;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px) scale(1.02)`;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
+    card.addEventListener('click', () => {
+      card.animate([
+        { transform: 'scale(1.02) translateY(-6px)' },
+        { transform: 'scale(0.94) translateY(4px)' },
+        { transform: 'scale(1.06) translateY(-10px)' },
+        { transform: 'scale(1) translateY(0px)' }
+      ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    });
+  });
+</script>
 </body>
-</html
+</html>
