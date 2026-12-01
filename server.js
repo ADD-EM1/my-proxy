@@ -1,60 +1,81 @@
 import express from 'express';
-import { createProxyMiddleware } from 'http-proxy-middleware';
+import * as cheerio from 'cheerio';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.static('public'));
 
-// Block local network / localhost requests for basic safety
 const isBlockedHost = (hostname) =>
   ['localhost', '127.0.0.1', '0.0.0.0', '::1'].includes(hostname) ||
   hostname.startsWith('192.168.') ||
   hostname.startsWith('10.');
 
-// Reusable proxy instance
-const proxy = createProxyMiddleware({
-  changeOrigin: true,
-  followRedirects: true,
-  router: (req) => new URL(req.query.url).origin,
-  pathRewrite: (_path, req) => {
-    const parsed = new URL(req.query.url);
-    return parsed.pathname + parsed.search;
-  },
-  on: {
-    proxyRes: (proxyRes) => {
-      // Strip headers that prevent sites from loading inside your iframe
-      delete proxyRes.headers['x-frame-options'];
-      delete proxyRes.headers['content-security-policy'];
-      delete proxyRes.headers['content-security-policy-report-only'];
-    },
-    error: (err, _req, res) => {
-      if (!res.headersSent) {
-        res.status(502).json({ error: 'Proxy request failed', details: err.message });
-      }
-    },
-  },
-});
-
-// Validate the URL before passing to the proxy
-app.use('/proxy', (req, res, next) => {
-  const target = req.query.url;
-  if (!target) return res.status(400).json({ error: 'Missing "url" parameter.' });
-
+const proxyWrap = (targetUrl, baseUrl) => {
   try {
-    const parsed = new URL(target);
+    if (!targetUrl || targetUrl.startsWith('data:') || targetUrl.startsWith('javascript:') || targetUrl.startsWith('#')) {
+      return targetUrl;
+    }
+    const resolved = new URL(targetUrl, baseUrl).href;
+    return `/proxy?url=${encodeURIComponent(resolved)}`;
+  } catch {
+    return targetUrl;
+  }
+};
+
+app.get('/proxy', async (req, res) => {
+  const target = req.query.url;
+  if (!target) return res.status(400).send('Missing URL');
+
+  let parsed;
+  try {
+    parsed = new URL(target);
     if (!['http:', 'https:'].includes(parsed.protocol)) {
-      return res.status(400).json({ error: 'Only HTTP and HTTPS protocols are allowed.' });
+      return res.status(400).send('Invalid protocol');
     }
     if (isBlockedHost(parsed.hostname)) {
-      return res.status(403).json({ error: 'Access to local network addresses is blocked.' });
+      return res.status(403).send('Blocked local address');
     }
-    next();
   } catch {
-    res.status(400).json({ error: 'Invalid URL. Make sure to include http:// or https://' });
+    return res.status(400).send('Invalid URL format');
   }
-}, proxy);
+
+  try {
+    const response = await fetch(parsed.href, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9'
+      },
+      redirect: 'follow'
+    });
+
+    const finalUrl = response.url || parsed.href;
+    const contentType = response.headers.get('content-type') || '';
+
+    // Rewrite HTML pages so links, images, CSS, and forms stay inside Adeon
+    if (contentType.includes('text/html')) {
+      const html = await response.text();
+      const $ = cheerio.load(html);
+
+      $('a[href]').each((_, el) => $(el).attr('href', proxyWrap($(el).attr('href'), finalUrl)));
+      $('img[src], script[src], iframe[src], source[src]').each((_, el) => $(el).attr('src', proxyWrap($(el).attr('src'), finalUrl)));
+      $('link[href]').each((_, el) => $(el).attr('href', proxyWrap($(el).attr('href'), finalUrl)));
+      $('form[action]').each((_, el) => $(el).attr('action', proxyWrap($(el).attr('action'), finalUrl)));
+
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.send($.html());
+    }
+
+    // Pass through images, CSS, JS, JSON, etc.
+    if (contentType) res.setHeader('Content-Type', contentType);
+    const buffer = Buffer.from(await response.arrayBuffer());
+    res.send(buffer);
+  } catch (err) {
+    res.status(502).send(`<h2 style="font-family:sans-serif;padding:2rem;">Failed to load ${parsed.hostname}: ${err.message}</h2>`);
+  }
+});
 
 app.listen(PORT, () => {
-  console.log(`Proxy server running at http://localhost:${PORT}`);
+  console.log(`Adeon running at http://localhost:${PORT}`);
 });
