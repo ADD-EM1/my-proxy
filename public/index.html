@@ -1,379 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr Frost Maths</title>
-  <link rel="icon" href="https://drfrost.org">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adeon</title>
   <style>
+    :root {
+      --bg: #060913;
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.35);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.5);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      height: 100vh;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      background-color: #1c0b04;
-      background-image: url('https://unsplash.com');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: #ffffff;
-      position: relative;
-      transition: background-image 0.6s ease-in-out;
+      align-items: center;
+      padding: 3rem 1.25rem 2rem;
+      perspective: 1200px;
     }
 
-    /* Subtle dark vignette so white liquid-glass text stays crisp over bright photos */
-    .photo-overlay {
+    /* Ambient Liquid Background Canvas */
+    #fluidCanvas {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(20, 8, 2, 0.18) 0%, rgba(15, 5, 1, 0.55) 100%);
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-    }
-
-    /* Interactive Cursor Glow */
-    .cursor-orb {
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 200, 130, 0.25) 0%, rgba(255, 110, 40, 0.06) 45%, transparent 70%);
       pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 1;
     }
 
-    /* Top Browser Chrome (Liquid Glass) */
-    .browser-chrome {
+    .app {
       position: relative;
-      z-index: 5;
-      background: rgba(25, 10, 4, 0.5);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 12px 6px;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .tab-strip {
-      display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 1.75rem;
     }
 
-    .tab-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .browser-tab {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 130px;
-      max-width: 200px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 0.82rem;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.2s ease;
-    }
-
-    .browser-tab.active {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: rgba(255, 255, 255, 0.5);
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .tab-title {
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tab-close {
-      opacity: 0.7;
-      font-size: 0.9rem;
-      line-height: 1;
-      padding: 2px 4px;
-      border-radius: 4px;
-    }
-
-    .tab-close:hover {
-      opacity: 1;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .new-tab-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .new-tab-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: background 0.2s;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    .nav-url-form {
-      flex: 1;
-      display: flex;
-    }
-
-    .nav-url {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 10px;
-      padding: 6px 14px;
-      color: #fff;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .nav-url:focus {
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    /* Main Viewport Area */
-    .viewport {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Liquid Glass Home Card */
-    .glass-card {
-      position: relative;
-      width: 90%;
-      max-width: 520px;
-      padding: 38px 34px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-      transition: transform 0.15s ease-out;
-      overflow: hidden;
+    /* Title */
+    header {
       text-align: center;
-    }
-
-    .glass-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle 260px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.24), transparent 80%);
-    }
-
-    .card-inner {
-      position: relative;
-      z-index: 1;
+      user-select: none;
     }
 
     h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 15%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.25));
     }
 
-    p.subtitle {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 24px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    .search-box {
+    /* Liquid Glass Pill Bar */
+    .glass-bar {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      width: 100%;
+      max-width: 640px;
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-radius: 16px;
-      padding: 6px 6px 6px 16px;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem 0.55rem 1.25rem;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
     }
 
-    .search-box input {
+    /* Cursor-tracking liquid specular sheen */
+    .glass-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.18),
+        transparent 70%
+      );
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
-      font-size: 0.95rem;
+      color: var(--text);
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      z-index: 1;
     }
 
-    .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
+    input::placeholder {
+      color: var(--muted);
     }
 
-    .search-box button {
-      background: rgba(255, 255, 255, 0.94);
-      color: #b83b08;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 18px;
+    button {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      color: #fff;
       font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
       cursor: pointer;
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      will-change: transform;
     }
 
-    .quick-apps {
-      display: flex;
-      gap: 12px;
-      margin-top: 22px;
+    /* Liquid Glass Viewport Frame */
+    .viewport-shell {
+      width: 100%;
+      height: 68vh;
+      padding: 0.65rem;
+      border-radius: 1.75rem;
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .app-btn {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .viewport-shell.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .app-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-2px);
-    }
-
-    .app-btn svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
-
-    /* Bottom-right Scenery Switcher */
-    .scenery-switcher {
-      position: fixed;
-      bottom: 14px;
-      right: 16px;
-      z-index: 4;
-      background: rgba(25, 10, 4, 0.45);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: rgba(255, 255, 255, 0.9);
-      padding: 7px 13px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .scenery-switcher:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Embedded Tab Frames */
-    .tab-frame {
-      position: absolute;
-      inset: 0;
+    iframe {
       width: 100%;
       height: 100%;
       border: none;
+      border-radius: 1.25rem;
       background: #ffffff;
-      display: none;
-    }
-
-    .tab-frame.active {
-      display: block;
     }
   </style>
 </head>
 <body>
+  <canvas id="fluidCanvas"></canvas>
 
-  <div class="photo-overlay"></div>
-  <div class="cursor-orb" id="cursorOrb"></div>
+  <main class="app">
+    <header>
+      <h1>Adeon</h1>
+    </header>
 
-  <!-- Built-in Multi-Tab Browser Bar -->
-  <div class="browser-chrome">
-    <div class="tab-strip" id="tabStrip">
-      <button class="new-tab-btn" onclick="createTab()" title="New Tab">+</button>
+    <form class="glass-bar" id="proxyForm">
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="Enter a URL (e.g. example.com)..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="goBtn">Launch</button>
+    </form>
+
+    <div class="viewport-shell" id="viewportShell">
+      <iframe id="viewport" title="Adeon Proxy View"></iframe>
     </div>
-    <div class="nav-bar">
-      <button class="nav-btn" onclick="goHomeActiveTab()" title="Home">⌂</button>
-      <button class="nav-btn" onclick="reloadActiveTab()" title="Reload">↻</button>
-      <form class="nav-url-form" onsubmit="navigateFromBar(event)">
-        <input type="text" class="nav-url" id="topUrlInput" placeholder="Search or enter website URL...">
-      </form>
-      <button class="nav-btn" onclick="panic()" title="Panic (ESC)">Panic</button>
-    </div>
-  </div>
+  </main>
 
-  <!-- Main Viewport -->
-  <div class="viewport" id="viewport">
-    <div class="glass-card" id="glassCard">
-      <div class="glass-sheen" id="glassSheen"></div>
-      <div class="card-inner">
-        <h1>Aurora</h1>
-        <p class="subtitle">Multi-Tab Web Gateway • Press ESC to Panic</p>
+  <script>
+    // --- 1. Proxy Navigation ---
+    const form = document.getElementById('proxyForm');
+    const input = document.getElementById('urlInput');
+    const viewport = document.getElementById('viewport');
+    const shell = document.getElementById('viewportShell');
 
-        <form class="search-box" onsubmit="navigateFromCard(event)">
-          <input type="text" id="cardUrlInput" placeholder="Enter URL or search..." autocomplete="off" required>
-          <button type="submit">Go</button>
-        </form>
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let target = input.value.trim();
+      if (!target) return;
 
-        <div class="quick-apps">
-          <button class="app-btn" type="button" onclick="openInActiveTab('https://youtube.com', 'YouTube')">
-            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            YouTube
-          </button>
+      // Auto-prepend https:// if user types "example.com"
+      if (!/^https?:\/\//i.test(target)) {
+        target = 'https://' + target;
+        input.value = target;
+      }
 
-          <button class="app-btn" type="button" onclick="openInActiveTab('https://discord.com', 'Discord')">
+      shell.classList.add('active');
+      viewport.src = `/proxy?url=${encodeURIComponent(target)}`;
+    });
+
+    // --- 2. Interactive Spring Physics for the Glass Bar & Button ---
+    const bar = document.getElementById('proxyForm');
+    const btn = document.getElementById('goBtn');
+
+    const spring = {
+      rx: 0, ry: 0, vrx: 0, vry: 0, targetRx: 0, targetRy: 0,
+      scale: 1, vScale: 0, targetScale: 1,
+      btnScale: 1, vBtnScale: 0, targetBtnScale: 1
+    };
+
+    const stiffness = 0.14;
+    const damping = 0.72;
+
+    bar.addEventListener('mousemove', (e) => {
+      const rect = bar.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      // Update specular glass reflection point
+      bar.style.setProperty('--mx', `${x}px`);
+      bar.style.setProperty('--my', `${y}px`);
+
+      // Calculate subtle 3D liquid tilt
+      const normX = (x / rect.width) - 0.5;
+      const normY = (y / rect.height) - 0.5;
+      spring.targetRy = normX * 8;
+      spring.targetRx = -normY * 10;
+      spring.targetScale = 1.015;
+    });
+
+    bar.addEventListener('mouseleave', () => {
+      spring.targetRx = 0;
+      spring.targetRy = 0;
+      spring.targetScale = 1;
+    });
+
+    btn.addEventListener('mousedown', () => { spring.targetBtnScale = 0.9; });
+    window.addEventListener('mouseup', () => { spring.targetBtnScale = 1; });
+    btn.addEventListener('mouseenter', () => { spring.targetBtnScale = 1.05; });
+    btn.addEventListener('mouseleave', () => { spring.targetBtnScale = 1; });
+
+    function stepPhysics() {
+      // Hooke's law spring simulation
+      spring.vrx = (spring.vrx + (spring.targetRx - spring.rx) * stiffness) * damping;
+      spring.vry = (spring.vry + (spring.targetRy - spring.ry) * stiffness) * damping;
+      spring.vScale = (spring.vScale + (spring.targetScale - spring.scale) * stiffness) * damping;
+      spring.vBtnScale = (spring.vBtnScale + (spring.targetBtnScale - spring.btnScale) * 0.2) * 0.7;
+
+      spring.rx += spring.vrx;
+      spring.ry += spring.vry;
+      spring.scale += spring.vScale;
+      spring.btnScale += spring.vBtnScale;
+
+      bar.style.transform = `rotateX(${spring.rx.toFixed(3)}deg) rotateY(${spring.ry.toFixed(3)}deg) scale(${spring.scale.toFixed(4)})`;
+      btn.style.transform = `scale(${spring.btnScale.toFixed(4)})`;
+
+      requestAnimationFrame(stepPhysics);
+    }
+    stepPhysics();
+
+    // --- 3. Interactive Liquid Background Orbs (Cursor Repulsion + Fluid Drift) ---
+    const canvas = document.getElementById('fluidCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const pointer = { x: -9999, y: -9999 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+
+    const orbs = [
+      { x: width * 0.3, y: height * 0.35, vx: 0.4, vy: 0.3, r: 260, color: 'rgba(56, 189, 248, 0.22)' },
+      { x: width * 0.7, y: height * 0.45, vx: -0.35, vy: 0.25, r: 300, color: 'rgba(139, 92, 246, 0.20)' },
+      { x: width * 0.5, y: height * 0.75, vx: 0.25, vy: -0.3, r: 280, color: 'rgba(14, 165, 233, 0.16)' }
+    ];
+
+    function drawFluid() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const orb of orbs) {
+        // Gentle cursor interaction physics
+        const dx = orb.x - pointer.x;
+        const dy = orb.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 320 && dist > 0) {
+          const force = (320 - dist) / 320;
+          orb.vx += (dx / dist) * force * 0.18;
+          orb.vy += (dy / dist) * force * 0.18;
+        }
+
+        // Apply velocity & fluid drag
+        orb.x += orb.vx;
+        orb.y += orb.vy;
+        orb.vx *= 0.985;
+        orb.vy *= 0.985;
+
+        // Keep minimum ambient motion & soft screen bounds
+        if (Math.hypot(orb.vx, orb.vy) < 0.35) {
+          orb.vx += (Math.random() - 0.5) * 0.05;
+          orb.vy += (Math.random() - 0.5) * 0.05;
+        }
+        if (orb.x < -100) orb.vx += 0.05;
+        if (orb.x > width + 100) orb.vx -= 0.05;
+        if (orb.y < -100) orb.vy += 0.05;
+        if (orb.y > height + 100) orb.vy -= 0.05;
+
